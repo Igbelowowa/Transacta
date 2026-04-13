@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang=en>
+<head>
+<meta charset=UTF-8>
+<meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=yes">
+<title>Transacta · Buyer Dashboard</title>
+<script src=https://cdn.tailwindcss.com></script>
+<link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel=stylesheet>
+<link rel=stylesheet href=css/buyer-dashboard.css>
+<style>.page-section{display:none}.page-section.active{display:block}@media (max-width:640px){.page-section h1{font-size:1.25rem!important}.page-section h2{font-size:1.1rem!important}.page-section h3{font-size:.95rem!important}.page-section button,.page-section input,.page-section label,.page-section p,.page-section select,.page-section span,.page-section table,.page-section textarea{font-size:.75rem!important}.page-section .text-3xl{font-size:1.25rem!important}.product-card h3{font-size:.75rem!important}.product-card .text-xl{font-size:.9rem!important}}.custom-scrollbar::-webkit-scrollbar{width:5px}.custom-scrollbar::-webkit-scrollbar-track{background:#1a0f1a;border-radius:10px}.custom-scrollbar::-webkit-scrollbar-thumb{background:#a855f7;border-radius:10px}</style>
+</head>
+<body class="font-['Montserrat'] bg-[#1a0f1a]">
+<div id=mobileTopBar class="lg:hidden fixed top-0 left-0 right-0 bg-[#2B0D3E] text-white px-4 py-3 flex justify-between items-center z-30 shadow-lg">
+<button id=mobileMenuToggle class="text-2xl text-purple-300 focus:outline-none">
+<i class="fas fa-bars"></i>
+</button>
+<h2 class="text-lg font-bold bg-gradient-to-r from-purple-400 to-amber-400 text-transparent" style=-webkit-background-clip:text;background-clip:text>Transacta</h2>
+<div class="flex items-center gap-2">
+<button id=mobileProfileBtn class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-sm font-bold text-white border border-purple-300 shadow-md">
+AB
+</button>
+<button id=mobileCartBtn class="text-2xl text-purple-300 relative">
+<i class="fas fa-shopping-cart"></i>
+<span id=mobileCartCount class="absolute -top-1 -right-1 bg-purple-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+</button>
+</div>
+</div>
+<div id=sidebarOverlay class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+<div class="flex h-screen pt-14 lg:pt-0 overflow-hidden">
+<aside id=dashboardSidebar class="dashboard-sidebar w-80 flex flex-col text-white h-full shadow-2xl z-50 lg:z-20 fixed lg:relative inset-y-0 left-0 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out">
+<div class="hidden lg:block p-6 border-b border-purple-800/30">
+<div class="flex items-center gap-4">
+<a href=# id=profileLinkDesktop class="relative group">
+<div class="w-14 h-14 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-xl font-bold text-white shadow-lg border-2 border-purple-300 cursor-pointer transition-transform group-hover:scale-105">
+AB
+</div>
+</a>
+<div>
+<h3 class="font-bold text-lg">Amara B.</h3>
+<p class="text-purple-200/80 text-sm flex items-center"><i class="fas fa-user mr-1"></i> Buyer</p>
+</div>
+<div class="ml-auto flex gap-2">
+<button id=notificationBell class="text-gray-300 hover:text-white cursor-pointer relative">
+<i class="fas fa-bell"></i>
+<span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">2</span>
+</button>
+<button id=messageIcon class="text-gray-300 hover:text-white cursor-pointer">
+<i class="fas fa-heart"></i>
+</button>
+</div>
+</div>
+</div>
+<div class="lg:hidden p-6 border-b border-purple-800/30 bg-[#3a1f4a]">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div id=mobileSidebarProfileBtn class="w-14 h-14 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-xl font-bold text-white shadow-lg border-2 border-purple-300 cursor-pointer">
+AB
+</div>
+<div>
+<h3 class="font-bold text-lg">Amara B.</h3>
+<p class="text-purple-200/80 text-sm flex items-center"><i class="fas fa-user mr-1"></i> Buyer</p>
+</div>
+</div>
+<button id=mobileSidebarClose class="text-2xl text-gray-300 hover:text-white">
+<i class="fas fa-times"></i>
+</button>
+</div>
+</div>
+<nav class="flex-1 px-4 py-6 sidebar-scroll overflow-y-auto">
+<div class=space-y-1>
+<a href=#marketplace class="sidebar-item nav-link flex items-center gap-3 px-4 py-3 text-gray-200 hover:text-white transition-colors" data-page=marketplace>
+<i class="fas fa-store w-5"></i>
+<span>Marketplace</span>
+</a>
+<a href=#wishlist class="sidebar-item nav-link flex items-center gap-3 px-4 py-3 text-gray-200 hover:text-white transition-colors" data-page=wishlist>
+<i class="fas fa-heart w-5"></i>
+<span>Wishlist</span>
+</a>
+<a href=#orders class="sidebar-item nav-link flex items-center gap-3 px-4 py-3 text-gray-200 hover:text-white transition-colors" data-page=orders>
+<i class="fas fa-clock w-5"></i>
+<span>Order History</span>
+</a>
+<a href=#messages class="sidebar-item nav-link flex items-center gap-3 px-4 py-3 text-gray-200 hover:text-white transition-colors" data-page=messages>
+<i class="fas fa-comment-dots w-5"></i>
+<span>Messages</span>
+<span id=unreadMessagesBadge class="ml-auto bg-red-500 text-white text-xs px-2 py-0.5 rounded-full hidden">0</span>
+</a>
+<a href=#alerts class="sidebar-item nav-link flex items-center gap-3 px-4 py-3 text-gray-200 hover:text-white transition-colors" data-page=alerts>
+<i class="fas fa-bell w-5"></i>
+<span>Price Alerts</span>
+</a>
+<a href=#deals class="sidebar-item nav-link flex items-center gap-3 px-4 py-3 text-gray-200 hover:text-white transition-colors" data-page=deals>
+<i class="fas fa-tag w-5"></i>
+<span>Deals</span>
+</a>
+<a href=#settings class="sidebar-item nav-link flex items-center gap-3 px-4 py-3 text-gray-200 hover:text-white transition-colors" data-page=settings>
+<i class="fas fa-cog w-5"></i>
+<span>Settings</span>
+</a>
+</div>
+</nav>
+<div class="px-4 py-3 border-t border-purple-800/30">
+<div class="bg-purple-900/30 rounded-xl p-4">
+<div class="flex items-center justify-between mb-2">
+<span class="text-gray-300 text-sm"><i class="fas fa-wallet mr-1"></i>Wallet</span>
+<button id=refreshWalletBtn class="text-purple-300 hover:text-purple-200 text-xs"><i class="fas fa-sync-alt"></i></button>
+</div>
+<div class="text-2xl font-bold text-white" id=walletBalance>₦50,000</div>
+<div class="flex justify-between text-xs text-gray-400 mt-1">
+<span>Available</span>
+</div>
+<button id=fundWalletBtn class="w-full mt-3 bg-purple-600 hover:bg-purple-700 text-white py-2 rounded-lg text-sm font-medium transition">
+<i class="fas fa-plus-circle mr-1"></i> Fund Wallet
+</button>
+</div>
+</div>
+<div class="p-4 border-t border-purple-800/30 mt-auto">
+<a href=# id=logoutBtn class="flex items-center gap-3 px-4 py-3 text-red-300 hover:text-red-200 hover:bg-red-900/20 rounded-xl transition-colors">
+<i class="fas fa-sign-out-alt"></i>
+<span>Logout</span>
+</a>
+</div>
+<div class="p-4 border-t border-purple-800/30">
+<button id=supportBtn class="flex items-center gap-3 px-4 py-3 text-gray-300 hover:text-white transition-colors w-full text-left">
+<i class="fas fa-headset"></i>
+<span>Support</span>
+</button>
+</div>
+</aside>
+<main class="flex-1 overflow-y-auto bg-gray-50 p-4 lg:p-8">
+<section id=marketplace-section class="page-section active">
+<div class="hidden lg:flex items-center justify-between mb-6">
+<h1 class="text-3xl font-bold text-gray-800">Discover Amazing Finds</h1>
+<h2 class="text-3xl font-bold bg-gradient-to-r from-purple-400 to-amber-400 text-transparent" style=-webkit-background-clip:text;background-clip:text>Transacta</h2>
+<div class="flex items-center gap-4">
+<div class=relative>
+<input id=desktopSearchInput placeholder="Search products..." class="w-80 px-4 py-3 pr-10 rounded-xl border border-gray-300 focus:ring-2 focus:ring-purple-400 focus:border-transparent outline-none">
+<i class="fas fa-search absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+</div>
+<button id=desktopCartBtn class="relative bg-purple-600 hover:bg-purple-700 text-white px-4 py-3 rounded-xl transition flex items-center gap-2">
+<i class="fas fa-shopping-cart"></i>
+<span>Cart</span>
+<span id=desktopCartCount class="bg-white text-purple-600 rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">0</span>
+</button>
+</div>
+</div>
+<div class="lg:hidden mb-4">
+<div class=relative>
+<input id=mobileSearchInput placeholder="Search products..." class="w-full px-4 py-3 pr-10 rounded-xl border border-gray-300 focus:ring-2 focus:ring-purple-400 focus:border-transparent outline-none">
+<i class="fas fa-search absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+</div>
+</div>
+<div class="hidden lg:flex items-center gap-4 mb-6">
+<select id=categoryFilter class="px-4 py-2 rounded-xl border border-gray-300 focus:ring-2 focus:ring-purple-400 focus:border-transparent outline-none bg-white">
+<option value=All>All Categories</option>
+<option value=Clothing>Clothing</option>
+<option value=Cars>Cars</option>
+<option value=Electronics>Electronics</option>
+<option value=Furniture>Furniture</option>
+<option value=Books>Books</option>
+<option value=Sports>Sports & Outdoors</option>
+<option value=Toys>Toys & Games</option>
+<option value=Beauty>Beauty & Health</option>
+</select>
+<select id=sortFilter class="px-4 py-2 rounded-xl border border-gray-300 focus:ring-2 focus:ring-purple-400 focus:border-transparent outline-none bg-white">
+<option value=default>Sort by: Featured</option>
+<option value=price-low>Price: Low to High</option>
+<option value=price-high>Price: High to Low</option>
+<option value=name-asc>Name: A-Z</option>
+</select>
+</div>
+<div class="lg:hidden flex gap-2 mb-4">
+<select id=mobileCategoryFilter class="flex-1 px-3 py-2 text-sm rounded-xl border border-gray-300 focus:ring-2 focus:ring-purple-400 focus:border-transparent outline-none bg-white">
+<option value=All>All Categories</option>
+<option value=Clothing>Clothing</option>
+<option value=Cars>Cars</option>
+<option value=Electronics>Electronics</option>
+<option value=Furniture>Furniture</option>
+<option value=Books>Books</option>
+<option value=Sports>Sports</option>
+<option value=Toys>Toys</option>
+<option value=Beauty>Beauty</option>
+</select>
+<select id=mobileSortFilter class="w-32 px-3 py-2 text-sm rounded-xl border border-gray-300 focus:ring-2 focus:ring-purple-400 focus:border-transparent outline-none bg-white">
+<option value=default>Sort</option>
+<option value=price-low>Price ↓</option>
+<option value=price-high>Price ↑</option>
+</select>
+</div>
+<div id=productGrid class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6"></div>
+<div class=mt-10>
+<h3 class="text-xl font-bold text-gray-800 mb-4">Recommended for You</h3>
+<div id=recommendedGrid class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6"></div>
+</div>
+</section>
+<section id=wishlist-section class=page-section>
+<div class="hidden lg:flex items-center justify-between mb-8">
+<div><h1 class="text-3xl font-bold text-gray-800">My Wishlist</h1><p class=text-gray-500>Saved items you love</p></div>
+<h2 class="text-3xl font-bold bg-gradient-to-r from-purple-400 to-amber-400 text-transparent" style=-webkit-background-clip:text;background-clip:text>Transacta</h2>
+<div></div>
+</div>
+<div class="lg:hidden mb-4"><h1 class="text-xl font-bold text-gray-800">My Wishlist</h1></div>
+<div id=wishlistGrid class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6"></div>
+</section>
+<section id=orders-section class=page-section>
+<div class="hidden lg:flex items-center justify-between mb-8">
+<div><h1 class="text-3xl font-bold text-gray-800">Order History</h1><p class=text-gray-500>Track your purchases</p></div>
+<h2 class="text-3xl font-bold bg-gradient-to-r from-purple-400 to-amber-400 text-transparent" style=-webkit-background-clip:text;background-clip:text>Transacta</h2>
+<div></div>
+</div>
+<div class="lg:hidden mb-4"><h1 class="text-xl font-bold text-gray-800">Order History</h1></div>
+<div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+<table class="w-full text-left">
+<thead class="bg-gray-100 border-b"><tr><th class="px-6 py-3">Order ID</th><th class="px-6 py-3">Date</th><th class="px-6 py-3">Total</th><th class="px-6 py-3">Status</th><th class="px-6 py-3"></th></tr></thead>
+<tbody class=divide-y></tbody>
+</table>
+</div>
+</section>
+<section id=messages-section class=page-section>
+<div class="hidden lg:flex items-center justify-between mb-8">
+<div><h1 class="text-3xl font-bold text-gray-800">Messages</h1><p class=text-gray-500>Chat with sellers</p></div>
+<h2 class="text-3xl font-bold bg-gradient-to-r from-purple-400 to-amber-400 text-transparent" style=-webkit-background-clip:text;background-clip:text>Transacta</h2>
+<div></div>
+</div>
+<div class="lg:hidden mb-4"><h1 class="text-xl font-bold text-gray-800">Messages</h1></div>
+<div id=messagesList class="bg-white rounded-2xl shadow-sm divide-y"></div>
+</section>
+<section id=alerts-section class=page-section>
+<div class="hidden lg:flex items-center justify-between mb-8">
+<div><h1 class="text-3xl font-bold text-gray-800">Price Alerts</h1><p class=text-gray-500>Get notified when prices drop</p></div>
+<h2 class="text-3xl font-bold bg-gradient-to-r from-purple-400 to-amber-400 text-transparent" style=-webkit-background-clip:text;background-clip:text>Transacta</h2>
+<div></div>
+</div>
+<div class="lg:hidden mb-4"><h1 class="text-xl font-bold text-gray-800">Price Alerts</h1></div>
+<div id=priceAlertsList class="grid gap-4"></div>
+</section>
+<section id=deals-section class=page-section>
+<div class="hidden lg:flex items-center justify-between mb-8">
+<div><h1 class="text-3xl font-bold text-gray-800">Hot Deals</h1><p class=text-gray-500>Limited time offers</p></div>
+<h2 class="text-3xl font-bold bg-gradient-to-r from-purple-400 to-amber-400 text-transparent" style=-webkit-background-clip:text;background-clip:text>Transacta</h2>
+<div></div>
+</div>
+<div class="lg:hidden mb-4"><h1 class="text-xl font-bold text-gray-800">Hot Deals</h1></div>
+<div id=dealsGrid class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6"></div>
+</section>
+<section id=settings-section class=page-section>
+<div class="hidden lg:flex items-center justify-between mb-8">
+<div><h1 class="text-3xl font-bold text-gray-800">Account Settings</h1><p class=text-gray-500>Manage your preferences</p></div>
+<h2 class="text-3xl font-bold bg-gradient-to-r from-purple-400 to-amber-400 text-transparent" style=-webkit-background-clip:text;background-clip:text>Transacta</h2>
+<div></div>
+</div>
+<div class="lg:hidden mb-4"><h1 class="text-xl font-bold text-gray-800">Account Settings</h1></div>
+<div class="bg-white rounded-2xl shadow-sm p-6 max-w-2xl">
+<form class=space-y-4>
+<div><label class="block text-sm font-medium mb-1">Full Name</label><input value="Amara B." class="w-full px-4 py-2 border rounded-xl"></div>
+<div><label class="block text-sm font-medium mb-1">Email</label><input type=email value=amara@example.com class="w-full px-4 py-2 border rounded-xl"></div>
+<div><label class="block text-sm font-medium mb-1">Phone</label><input type=tel value="+234 802 345 6789" class="w-full px-4 py-2 border rounded-xl"></div>
+<button class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-xl">Save Changes</button>
+</form>
+</div>
+</section>
+</main>
+</div>
+<div id=cartOffcanvas class="fixed top-0 right-0 h-full w-full sm:w-96 bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+<div class="p-4 border-b flex justify-between items-center bg-purple-600 text-white">
+<h2 class="text-xl font-bold">Your Cart</h2>
+<button id=closeCartBtn class=text-2xl>&times;</button>
+</div>
+<div id=cartItemsContainer class="flex-1 overflow-y-auto p-4 space-y-3 custom-scrollbar"></div>
+<div class="p-4 border-t">
+<div class="flex justify-between font-bold text-lg mb-4"><span>Total:</span><span id=cartTotal>₦0</span></div>
+<button id=checkoutBtn class="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-xl font-semibold">Proceed to Checkout</button>
+</div>
+</div>
+<div id=cartOverlay class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden"></div>
+<div id=supportModal class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+<div class="bg-white rounded-2xl w-full max-w-md shadow-2xl modal-content">
+<div class="flex justify-between items-center px-6 py-4 border-b">
+<h2 class="text-xl font-bold text-gray-800">Support Center</h2>
+<button id=closeSupportModalBtn class="text-gray-500 hover:text-gray-800 text-2xl">&times;</button>
+</div>
+<div class="p-6 space-y-4">
+<div class="flex items-start gap-3"><i class="fas fa-envelope text-purple-600 mt-1"></i><div><p class=font-medium>Email Us</p><p class=text-gray-600>support@transacta.com</p></div></div>
+<div class="flex items-start gap-3"><i class="fas fa-phone-alt text-purple-600 mt-1"></i><div><p class=font-medium>Call Us</p><p class=text-gray-600>+234 800 123 4567</p></div></div>
+<div class="border-t pt-4"><button class="bg-purple-600 text-white px-4 py-2 rounded-lg w-full">Start Live Chat</button></div>
+</div>
+</div>
+</div>
+<div id=logoutModal class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+<div class="bg-white rounded-2xl w-full max-w-sm shadow-2xl p-6 text-center modal-content">
+<div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4"><i class="fas fa-sign-out-alt text-red-600 text-2xl"></i></div>
+<h3 class="text-xl font-bold text-gray-800 mb-2">Confirm Logout</h3>
+<p class="text-gray-600 mb-6">Are you sure you want to sign out?</p>
+<div class="flex gap-3 justify-center">
+<button id=cancelLogoutBtn class="px-6 py-2 border rounded-xl text-gray-700 hover:bg-gray-50">Cancel</button>
+<button id=confirmLogoutBtn class="px-6 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl">Logout</button>
+</div>
+</div>
+</div>
+<div id=profileModal class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+<div class="bg-[#1a0f1a] rounded-2xl w-full max-w-md max-h-[85vh] overflow-hidden shadow-2xl flex flex-col border border-purple-800/30 modal-content">
+<div class="flex justify-between items-center px-5 py-4 border-b border-purple-800/30">
+<h2 class="text-xl font-bold text-white">Buyer Profile</h2>
+<button id=closeProfileModalBtn class="text-gray-400 hover:text-white text-2xl">&times;</button>
+</div>
+<div class="flex-1 overflow-y-auto px-5 py-5 custom-scrollbar">
+<div class="flex flex-col items-center text-center mb-6">
+<div class="w-24 h-24 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-4xl font-bold text-white shadow-xl border-4 border-[#1a0f1a] mb-3">AB</div>
+<h2 class="text-2xl font-bold text-white mb-1">Amara B.</h2>
+<span class="bg-purple-900/50 text-purple-200 text-xs px-3 py-1 rounded-full font-semibold border border-purple-700/40"><i class="fas fa-user mr-1"></i>Verified Buyer</span>
+</div>
+<div class="grid grid-cols-3 gap-3 mb-6">
+<div class="bg-[#2B0D3E] rounded-xl p-3 text-center"><p class="text-gray-400 text-xs uppercase mb-1">Orders</p><p class="text-xl font-bold text-white">12</p></div>
+<div class="bg-[#2B0D3E] rounded-xl p-3 text-center"><p class="text-gray-400 text-xs uppercase mb-1">Wishlist</p><p class="text-xl font-bold text-white">8</p></div>
+<div class="bg-[#2B0D3E] rounded-xl p-3 text-center"><p class="text-gray-400 text-xs uppercase mb-1">Reviews</p><p class="text-xl font-bold text-white">5</p></div>
+</div>
+<div class=mb-6>
+<h4 class="font-bold text-purple-300 text-sm uppercase tracking-wider mb-3"><i class="fas fa-address-card mr-2"></i>Contact</h4>
+<div class=space-y-3>
+<div class="flex items-center"><i class="fas fa-envelope w-7 text-purple-400"></i><span class=text-gray-200>amara.b@example.com</span></div>
+<div class="flex items-center"><i class="fas fa-phone w-7 text-purple-400"></i><span class=text-gray-200>+234 802 345 6789</span></div>
+<div class="flex items-start"><i class="fas fa-map-pin w-7 text-purple-400 mt-0.5"></i><span class=text-gray-200>Lekki Phase 1, Lagos</span></div>
+</div>
+</div>
+<div class="flex gap-3 pt-4 border-t border-purple-800/30">
+<button class="flex-1 bg-purple-600 hover:bg-purple-700 text-white py-2.5 rounded-xl text-sm font-bold"><i class="fas fa-edit mr-2"></i>Edit Profile</button>
+<button class="flex-1 border border-gray-600 hover:bg-[#2B0D3E] text-gray-200 py-2.5 rounded-xl text-sm font-bold"><i class="fas fa-key mr-2"></i>Password</button>
+</div>
+</div>
+</div>
+</div>
+<div id=fundWalletModal class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+<div class="bg-white rounded-2xl w-full max-w-md shadow-2xl modal-content">
+<div class="flex justify-between items-center px-6 py-4 border-b">
+<h2 class="text-xl font-bold text-gray-800">Fund Your Wallet</h2>
+<button id=closeFundModalBtn class="text-gray-500 hover:text-gray-800 text-2xl">&times;</button>
+</div>
+<div class=p-6>
+<form id=fundForm>
+<label class="block text-sm font-medium text-gray-700 mb-2">Enter Amount (₦)</label>
+<input type=number id=fundAmount min=1000 step=500 value=5000 class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-purple-400 outline-none mb-4" required>
+<p class="text-xs text-gray-500 mb-4">Funds will be added to your wallet instantly (demo).</p>
+<div class="flex justify-end gap-3">
+<button type=button id=cancelFundBtn class="px-4 py-2 border rounded-xl text-gray-700 hover:bg-gray-50">Cancel</button>
+<button type=submit class="px-6 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-semibold">Add Funds</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<div id=checkoutOptionsModal class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+<div class="bg-white rounded-2xl w-full max-w-md shadow-2xl modal-content">
+<div class="flex justify-between items-center px-6 py-4 border-b">
+<h2 class="text-xl font-bold text-gray-800">Checkout Options</h2>
+<button id=closeCheckoutOptionsBtn class="text-gray-500 hover:text-gray-800 text-2xl">&times;</button>
+</div>
+<div class=p-6>
+<p class="text-gray-600 mb-6">How would you like to receive your order?</p>
+<div class=space-y-4>
+<button id=selectDeliveryBtn class="w-full bg-purple-50 hover:bg-purple-100 border-2 border-purple-200 rounded-xl p-5 text-left transition">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white text-xl"><i class="fas fa-truck"></i></div>
+<div><h3 class="font-bold text-gray-800 text-lg">Delivery</h3><p class="text-gray-500 text-sm">Get your items delivered to your doorstep</p></div>
+</div>
+</button>
+<button id=selectPickupBtn class="w-full bg-purple-50 hover:bg-purple-100 border-2 border-purple-200 rounded-xl p-5 text-left transition">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white text-xl"><i class="fas fa-store"></i></div>
+<div><h3 class="font-bold text-gray-800 text-lg">Pickup</h3><p class="text-gray-500 text-sm">Collect from our partner pickup points</p></div>
+</div>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div id=deliveryDetailsModal class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+<div class="bg-white rounded-2xl w-full max-w-md shadow-2xl modal-content">
+<div class="flex justify-between items-center px-6 py-4 border-b">
+<h2 class="text-xl font-bold text-gray-800">Delivery Details</h2>
+<button id=closeDeliveryDetailsBtn class="text-gray-500 hover:text-gray-800 text-2xl">&times;</button>
+</div>
+<div class=p-6>
+<form id=deliveryDetailsForm>
+<div class=mb-4><label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label><input id=deliveryName value="Amara B." class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-purple-400 outline-none" required></div>
+<div class=mb-4><label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label><input type=tel id=deliveryPhone value="+234 802 345 6789" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-purple-400 outline-none" required></div>
+<div class=mb-4><label class="block text-sm font-medium text-gray-700 mb-1">Delivery Address</label><textarea id=deliveryAddress rows=3 class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-purple-400 outline-none" placeholder="Enter your full address" required>15 Allen Avenue, Ikeja, Lagos</textarea></div>
+<div class=mb-4><label class="block text-sm font-medium text-gray-700 mb-1">Additional Notes (Optional)</label><input id=deliveryNotes placeholder="e.g., gate code, landmark" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-purple-400 outline-none"></div>
+<div class="flex justify-end gap-3 pt-4 border-t">
+<button type=button id=cancelDeliveryBtn class="px-4 py-2 border rounded-xl text-gray-700 hover:bg-gray-50">Cancel</button>
+<button type=submit class="px-6 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-semibold">Confirm Delivery</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<div id=orderConfirmationModal class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+<div class="bg-white rounded-2xl w-full max-w-md shadow-2xl modal-content">
+<div class="flex justify-between items-center px-6 py-4 border-b">
+<h2 class="text-xl font-bold text-gray-800" id=confirmationTitle>Order Confirmed!</h2>
+<button id=closeConfirmationBtn class="text-gray-500 hover:text-gray-800 text-2xl">&times;</button>
+</div>
+<div class="p-6 text-center">
+<div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4"><i class="fas fa-check-circle text-purple-600 text-4xl"></i></div>
+<p id=confirmationMessage class="text-gray-700 text-lg mb-2"></p>
+<p id=deliveryDateMessage class="text-gray-500 mb-6"></p>
+<div class="bg-purple-50 rounded-xl p-4 mb-4"><p class="text-sm text-gray-600">Your new wallet balance</p><p class="text-3xl font-bold text-purple-700" id=newBalanceDisplay>₦0</p></div>
+<button id=doneConfirmationBtn class="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-xl font-semibold">Continue Shopping</button>
+</div>
+</div>
+</div>
+<div id=messagingModal class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+<div class="bg-white rounded-2xl w-full max-w-lg shadow-2xl modal-content flex flex-col h-[500px]">
+<div class="flex justify-between items-center px-6 py-4 border-b">
+<div>
+<h2 class="text-xl font-bold text-gray-800" id=messagingSellerName>Chat with Seller</h2>
+<p class="text-sm text-gray-500" id=messagingProductName></p>
+</div>
+<button id=closeMessagingBtn class="text-gray-500 hover:text-gray-800 text-2xl">&times;</button>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-3" id=messagingMessages></div>
+<div class="p-4 border-t flex gap-2">
+<input id=messagingInput placeholder="Type a message..." class="flex-1 px-4 py-2 border rounded-xl focus:ring-2 focus:ring-purple-400 outline-none">
+<button id=sendMessageBtn class="bg-purple-600 text-white px-4 py-2 rounded-xl"><i class="fas fa-paper-plane"></i></button>
+</div>
+</div>
+</div>
+<div id=trackingModal class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+<div class="bg-white rounded-2xl w-full max-w-md shadow-2xl modal-content">
+<div class="flex justify-between items-center px-6 py-4 border-b">
+<h2 class="text-xl font-bold text-gray-800">Track Order</h2>
+<button id=closeTrackingBtn class="text-gray-500 hover:text-gray-800 text-2xl">&times;</button>
+</div>
+<div class=p-6>
+<p class="text-sm text-gray-600 mb-4" id=trackingOrderId></p>
+<div class=space-y-6 id=trackingTimeline></div>
+</div>
+</div>
+</div>
+<div id=priceAlertModal class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+<div class="bg-white rounded-2xl w-full max-w-sm shadow-2xl modal-content">
+<div class="flex justify-between items-center px-6 py-4 border-b">
+<h2 class="text-xl font-bold text-gray-800">Set Price Alert</h2>
+<button id=closePriceAlertBtn class="text-gray-500 hover:text-gray-800 text-2xl">&times;</button>
+</div>
+<div class=p-6>
+<p class="text-gray-600 mb-4" id=priceAlertProductName></p>
+<label class="block text-sm font-medium mb-1">Notify me when price drops below</label>
+<input type=number id=targetPriceInput class="w-full px-4 py-3 border rounded-xl mb-6" placeholder=₦ min=0>
+<button id=savePriceAlertBtn class="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-xl font-semibold">Save Alert</button>
+</div>
+</div>
+</div>
+<script src=script/buyer-dashboard.js></script>
+</body>
+</html>
